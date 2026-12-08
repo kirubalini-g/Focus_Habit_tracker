@@ -1,0 +1,24 @@
+{% extends 'habits/base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2 style="color:#6c5ce7;">
+        🤖 AI Weekly Performance Analysis
+    </h2>
+
+    <pre style="
+        white-space: pre-wrap;
+        font-family: Arial, sans-serif;
+        line-height: 1.8;
+        margin-top: 20px;
+    ">
+{{ review }}
+    </pre>
+
+    <a href="/" class="btn btn-primary">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Focus Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f2f5; }
+        .navbar { background: #1a1a2e; padding: 15px 30px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .navbar .logo { font-size: 20px; font-weight: bold; color: #ff6b35; }
+        .navbar a { color: #ccc; text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .navbar a:hover { color: white; }
+        .navbar span { color: #ccc; font-size: 14px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .page-title { font-size: 26px; font-weight: bold; color: #1a1a2e; margin-bottom: 25px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 14px; font-weight: 500; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-green { background: #27ae60; color: white; }
+        .btn-red { background: #e74c3c; color: white; }
+        .btn-primary { background: #1a1a2e; color: white; }
+        input, select { padding: 12px; width: 100%; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        input:focus { outline: none; border-color: #ff6b35; }
+        .card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #ff6b35; }
+        .card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.12); transition: box-shadow 0.2s; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .stat-number { font-size: 32px; font-weight: bold; color: #ff6b35; }
+        .stat-label { font-size: 13px; color: #888; margin-top: 5px; }
+    </style>
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="navbar">
+    <span class="logo">🔥 Focus Tracker</span>
+    <div>
+        <span>Hi, {{ user.username }}</span>
+        <a href="/add/">+ Add Habit</a>
+        <a href="/logout/">Logout</a>
+    </div>
+</div>
+{% endif %}
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

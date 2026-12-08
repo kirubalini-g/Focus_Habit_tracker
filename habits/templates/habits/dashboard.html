@@ -1,0 +1,98 @@
+{% extends 'habits/base.html' %}
+{% block content %}
+
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-number">{{ habit_data|length }}</div>
+        <div class="stat-label">Total Habits</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {% with done=0 %}
+            {{ habit_data|length }}
+            {% endwith %}
+        </div>
+        <div class="stat-label">Active Streaks</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {% for item in habit_data %}
+                {% if item.done_today %}✅{% endif %}
+            {% endfor %}
+        </div>
+        <div class="stat-label">Done Today</div>
+    </div>
+</div>
+
+<p class="page-title">My Habits</p>
+
+<!-- AI Review Card -->
+<div class="card" style="text-align:center;">
+    <h3 style="color:#6c5ce7; margin-bottom:10px;">
+        🤖 AI Weekly Performance Analysis
+    </h3>
+
+    <p style="color:#666; margin-bottom:15px;">
+        Generate personalized insights, strengths, weaknesses,
+        recommendations, and motivation based on your habit progress.
+    </p>
+
+    <a href="{% url 'ai_review' %}" class="btn btn-primary">
+        Generate AI Review
+    </a>
+</div>
+
+{% if habit_data %}
+    {% for item in habit_data %}
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h3 style="font-size:18px; color:#1a1a2e;">
+                    {{ item.habit.name }}
+                </h3>
+
+                <p style="color:#888; margin-top:5px; font-size:14px">
+                    Goal: {{ item.habit.goal_minutes }} minutes
+                </p>
+
+                <p style="margin-top:8px; font-size:15px">
+                    🔥 Streak:
+                    <strong style="color:#ff6b35;">
+                        {{ item.streak }} days
+                    </strong>
+                </p>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                {% if item.done_today %}
+                    <span style="color:#27ae60; font-size:15px; font-weight:500;">
+                        ✅ Done today!
+                    </span>
+                {% else %}
+                    <a href="/mark/{{ item.habit.id }}/" class="btn btn-green">
+                        Mark Done
+                    </a>
+                {% endif %}
+
+                <a href="/delete/{{ item.habit.id }}/" class="btn btn-red">
+                    Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card" style="text-align:center; padding:40px;">
+        <p style="font-size:18px; color:#888;">
+            No habits yet.
+        </p>
+
+        <a href="/add/" class="btn btn-primary" style="margin-top:15px;">
+            + Add Your First Habit
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

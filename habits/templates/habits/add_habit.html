@@ -1,0 +1,13 @@
+{% extends 'habits/base.html' %}
+{% block content %}
+<div class="card" style="max-width:400px; margin: 50px auto;">
+    <h2 style="margin-bottom:20px">Add New Habit</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Habit name e.g. Code for 1 hour" required>
+        <input type="number" name="goal_minutes" placeholder="Goal in minutes e.g. 60" required>
+        <button class="btn btn-green" type="submit" style="width:100%; margin-top:10px">Add Habit</button>
+    </form>
+    <p style="margin-top:15px"><a href="/">Back to Dashboard</a></p>
+</div>
+{% endblock %}
